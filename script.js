@@ -72,3 +72,40 @@ console.log(arr.unique());
 
 const h1 = document.querySelector("h1");
 console.dir((x) => x + 1);
+
+// CHALLENGE #1:
+const Car = function (make, speed) {
+  this.make = make;
+  this.speed = speed;
+};
+
+Car.prototype.accelerate = function () {
+  this.speed += 10;
+  console.log(`${this.make} is going at ${this.speed} km/h`);
+};
+
+Car.prototype.breke = function () {
+  this.speed -= 5;
+  console.log(`${this.make} is going at ${this.speed} km/h`);
+};
+
+const BMW = new Car("BMW", 120);
+const Marcedes = new Car("Marcedes", 95);
+
+console.log(BMW, Marcedes);
+
+BMW.accelerate();
+BMW.accelerate();
+BMW.accelerate();
+
+BMW.breke();
+BMW.breke();
+BMW.breke();
+
+Marcedes.accelerate();
+Marcedes.accelerate();
+Marcedes.accelerate();
+
+Marcedes.breke();
+Marcedes.breke();
+Marcedes.breke();
