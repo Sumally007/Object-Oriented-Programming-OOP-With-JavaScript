@@ -1,5 +1,5 @@
 "use strict";
-
+/*
 const Person = function (firstName, birthYear) {
   // Instance properties
   this.firstName = firstName;
@@ -25,6 +25,11 @@ const jack = new Person("Jack", 1975);
 console.log(matilda, jack);
 
 console.log(jonas instanceof Person);
+
+Person.hey = function () {
+  console.log("Hey there");
+  console.log(this);
+};
 
 // Prototype
 console.log(Person.prototype);
@@ -122,6 +127,7 @@ class PersonCl {
     this.birthYear = birthYear;
   }
 
+  // Instance methods
   // Methods will be added to .ptototype property
   calcAge() {
     console.log(2037 - this.birthYear);
@@ -145,6 +151,12 @@ class PersonCl {
   get fullName() {
     return this._fullName;
   }
+
+  // Static Method
+  static hey() {
+    console.log("Hey there");
+    console.log(this);
+  }
 }
 
 const jessica = new PersonCl("Jessica", 1996);
@@ -166,6 +178,9 @@ jessica.greet();
 
 const walter = new PersonCl("Walter White", 1965);
 
+PersonCl.hey();
+
+// Setters and getters
 const account = {
   owner: "Jonas",
   movements: [200, 530, 120, 300],
@@ -183,3 +198,29 @@ console.log(account.latest);
 
 account.latest = 50;
 console.log(account.movements);
+*/
+
+//////////////////////////////////////
+// Object.create
+const PersonProto = {
+  calcAge() {
+    console.log(2027 - this.birthYear);
+  },
+
+  init(firstName, birthYear) {
+    this.firstName = firstName;
+    this.birthYear = birthYear;
+  },
+};
+
+const steven = Object.create(PersonProto);
+console.log(steven);
+steven.name = "Steven";
+steven.birthYear = 2002;
+steven.calcAge();
+
+console.log(steven.__proto__ === PersonProto);
+
+const sarah = Object.create(PersonProto);
+sarah.init("Sarah", 1979);
+sarah.calcAge();
