@@ -224,3 +224,76 @@ console.log(steven.__proto__ === PersonProto);
 const sarah = Object.create(PersonProto);
 sarah.init("Sarah", 1979);
 sarah.calcAge();
+
+/*
+// Challenge #2 using Object.create
+const CarProto = {
+  initials(make, speed) {
+    this.make = make;
+    this.speed = speed;
+  },
+
+  accelerate() {
+    this.speed += 10;
+    console.log(`${this.make} is going at ${this.speed} km/h`);
+  },
+
+  breke() {
+    this.speed -= 5;
+    console.log(`${this.make} is going at ${this.speed} km/h`);
+  },
+
+  get speedUS() {
+    return this.speed / 1.6;
+  },
+
+  set speedUS(speed) {
+    this.speed = speed * 1.6;
+  },
+};
+
+const ford = Object.create(CarProto);
+console.log(ford);
+ford.initials("Ford", 120);
+console.log(ford.speedUS);
+
+ford.accelerate();
+ford.breke();
+ford.speedUS = 50;
+console.log(ford);
+*/
+
+// Challenge #2 using ES6 class
+class CarCl {
+  constructor(make, speed) {
+    this.make = make;
+    this.speed = speed;
+  }
+
+  accelerate() {
+    this.speed += 10;
+    console.log(`${this.make} is going at ${this.speed} km/h`);
+  }
+
+  breke() {
+    this.speed -= 5;
+    console.log(`${this.make} is going at ${this.speed} km/h`);
+  }
+
+  get speedUS() {
+    return this.speed / 1.6;
+  }
+
+  set speedUS(speed) {
+    this.speed = speed * 1.6;
+  }
+}
+
+const ford = new CarCl("ford", 120);
+console.log(ford);
+console.log(ford.speedUS);
+
+ford.accelerate();
+ford.breke();
+ford.speedUS = 50;
+console.log(ford);
