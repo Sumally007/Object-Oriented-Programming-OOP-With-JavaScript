@@ -379,7 +379,7 @@ Tesla.accelerate();
 Tesla.breke();
 Tesla.chargeBattery(90);
 console.log(Tesla);
-*/
+
 
 //////////////////////////////////////////////////////////////////// Inheritance Between "Classes": ES6 Classes
 
@@ -517,4 +517,57 @@ acc1.deposit(234);
 acc1.withdraw(123);
 acc1.requestLoan(1000);
 acc1.approveLoan(1000);
+console.log(acc1);
+*/
+
+//////////////////////////////////////////////////////////////////// Encapsulation: Private Class Fields and Methods
+
+//  1) Public fields
+// 2) Private fields
+// 3) Public methods
+// 4) Private methods
+// Static version of these 4
+class Account {
+  locale = navigator.language;
+  bank = "Bankist";
+  #movements = [];
+  #pin;
+
+  constructor(owner, currency, pin) {
+    this.owner = owner;
+    this.currency = currency;
+    this.#pin = pin;
+
+    console.log(`Thanks for opening an account, ${owner}`);
+  }
+
+  // Public interface (API)
+
+  getMovements() {
+    return this.#movements;
+  }
+  deposit(val) {
+    this.#movements.push(val);
+  }
+
+  withdraw(val) {
+    this.deposit(-val);
+  }
+
+  approveLoan(val) {
+    // Fake method
+    return true;
+  }
+
+  requestLoan(val) {
+    if (this.approveLoan(val)) {
+      this.deposit(val);
+      console.log(`Loan approved`);
+    }
+  }
+}
+
+const acc1 = new Account("Jonas", "EUR", 1111);
+acc1.deposit(300);
+acc1.withdraw(100);
 console.log(acc1);
