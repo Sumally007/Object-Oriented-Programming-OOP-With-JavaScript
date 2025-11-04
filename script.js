@@ -198,7 +198,7 @@ console.log(account.latest);
 
 account.latest = 50;
 console.log(account.movements);
-*/
+
 
 //////////////////////////////////////
 // Object.create
@@ -225,7 +225,6 @@ const sarah = Object.create(PersonProto);
 sarah.init("Sarah", 1979);
 sarah.calcAge();
 
-/*
 // Challenge #2 using Object.create
 const CarProto = {
   initials(make, speed) {
@@ -261,7 +260,6 @@ ford.accelerate();
 ford.breke();
 ford.speedUS = 50;
 console.log(ford);
-*/
 
 // Challenge #2 using ES6 class
 class CarCl {
@@ -289,11 +287,95 @@ class CarCl {
   }
 }
 
-const ford = new CarCl("ford", 120);
-console.log(ford);
-console.log(ford.speedUS);
+// const ford = new CarCl("ford", 120);
+// console.log(ford);
+// console.log(ford.speedUS);
 
-ford.accelerate();
-ford.breke();
-ford.speedUS = 50;
-console.log(ford);
+// ford.accelerate();
+// ford.breke();
+// ford.speedUS = 50;
+// console.log(ford);
+
+/////////////////////////////////////////////////////
+// Inheritance Between Classes Constructor Functions
+
+const Person = function (firstName, birthYear) {
+  this.firstName = firstName;
+  this.birthYear = birthYear;
+};
+
+Person.prototype.calcAge = function () {
+  console.log(2037 - this.birthYear);
+};
+
+const Student = function (firstName, birthYear, course) {
+  Person.call(this, firstName, birthYear);
+  this.course = course;
+};
+
+// Linking prototypes
+Student.prototype = Object.create(Person.prototype);
+
+Student.prototype.introduce = function () {
+  console.log(`My name is ${this.firstName} and I study ${this.course}`);
+};
+
+const mike = new Student("Mike", 2020, "Computer Science");
+mike.introduce();
+mike.calcAge();
+
+console.log(mike.__proto__);
+console.log(mike.__proto__.__proto__);
+
+console.log(mike instanceof Student);
+console.log(mike instanceof Person);
+console.log(mike instanceof Object);
+
+Student.prototype.constructor = Student;
+console.dir(Student.prototype.constructor);
+*/
+// Coding challenge #3
+
+const Car = function (make, speed) {
+  this.make = make;
+  this.speed = speed;
+};
+
+Car.prototype.accelerate = function () {
+  this.speed += 10;
+  console.log(`${this.make} is going at ${this.speed} km/h`);
+};
+
+Car.prototype.breke = function () {
+  this.speed -= 5;
+  console.log(`${this.make} is going at ${this.speed} km/h`);
+};
+
+const EV = function (make, speed, batteryChar) {
+  Car.call(this, make, speed);
+  this.batteryChar = batteryChar;
+};
+
+// Linking prototypes
+EV.prototype = Object.create(Car.prototype);
+
+EV.prototype.chargeBattery = function (chargeTo) {
+  return (this.batteryChar = chargeTo);
+};
+
+EV.prototype.accelerate = function () {
+  this.speed += 20;
+  this.batteryChar -= 1;
+  console.log(
+    `${this.make} is going at ${this.speed} km/h with a charge of ${this.batteryChar}%`
+  );
+};
+
+const Tesla = new EV("Tesla", 120, 23);
+Tesla.accelerate();
+Tesla.breke();
+Tesla.accelerate();
+Tesla.accelerate();
+Tesla.breke();
+Tesla.chargeBattery(90);
+console.log(Tesla);
