@@ -545,13 +545,17 @@ class Account {
 
   getMovements() {
     return this.#movements;
+
+    // this can't chainable
   }
   deposit(val) {
     this.#movements.push(val);
+    return this;
   }
 
   withdraw(val) {
     this.deposit(-val);
+    return this;
   }
 
   approveLoan(val) {
@@ -564,10 +568,20 @@ class Account {
       this.deposit(val);
       console.log(`Loan approved`);
     }
+    return this;
   }
 }
 
 const acc1 = new Account("Jonas", "EUR", 1111);
-acc1.deposit(300);
-acc1.withdraw(100);
+// acc1.deposit(300);
+// acc1.withdraw(100);
+
+const movements = acc1
+  .deposit(300)
+  .withdraw(100)
+  .requestLoan(2500)
+  .withdraw(200)
+  .getMovements();
+
 console.log(acc1);
+console.log(movements);
